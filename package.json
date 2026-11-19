@@ -2,7 +2,7 @@
   "name": "divar-project",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
     "start": "nodemon node main.js"
   },
@@ -14,6 +14,8 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongoose": "^9.12.2",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
   }
 }

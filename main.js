@@ -1,12 +1,16 @@
 const express = require("express");
+const dotenv = require("dotenv");
+const SwaggerConfig = require("./src/config/swagger.config");
+dotenv.config();
 async function main() {
-    const app = express();
+  const app = express();
+  const port = process.env.PORT;
+  require("./src/config/mongoose.config");
+  SwaggerConfig(app)
 
-
-
-    app.listen(3000, ()=> {
-        console.log("Server: http://localhost:3000 ")
-    })
+  app.listen(port, () => {
+    console.log(`Server: http://localhost:${port}`);
+  });
 }
 
 main();

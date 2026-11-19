@@ -24,7 +24,7 @@ backend/
 │   ├── routes/
 │   ├── services/
 │   ├── utils/
-│   ├── app.js
+│   ├── main.js
 │   └── server.js
 ├── .env.example
 ├── .gitignore
@@ -37,7 +37,7 @@ backend/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/MahboubehShoubi/backend-divar-project
 cd divar-project
 ```
 

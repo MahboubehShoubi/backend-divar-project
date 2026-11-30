@@ -3,6 +3,9 @@ const UserModel = require("../user/user.model");
 const createHttpError = require("http-errors");
 const { AuthMessage } = require("./auth.messages");
 const { randomInt } = require("crypto");
+const jwt = require("jsonwebtoken");
+const dotenv = require("dotenv");
+dotenv.config();
 
 class AuthService {
   #model;
@@ -12,14 +15,14 @@ class AuthService {
   }
   async sendOTP(mobile) {
     const user = await this.#model.findOne({ mobile });
-    const now = new Date().getDate();
+    const now = new Date().getTime();
     const otp = {
       code: randomInt(10000, 99999),
-      expiredIn: now + 1000 * 60 * 2,
+      expiresIn: now + 1000 * 60 * 2,
     };
     if (!user) {
       const newUser = await this.#model.create({ mobile, otp });
-      return newUser
+      return newUser;
     }
     if (user.otp && user.otp.expiresIn > now) {
       throw new createHttpError.BadRequest(AuthMessage.OtpCodeNotExpired);
@@ -34,7 +37,32 @@ class AuthService {
     return user;
   }
 
-  async checkOTP(mobile, code) {}
+  async checkOTP(mobile, code) {
+    const user = await this.checExistByMobile(mobile);
+    const now = new Date().getTime();
+    if (user?.otp?.expiresIn < now)
+      throw new createHttpError.Unauthorized(AuthMessage.OtpCodeExpired);
+    if (user?.otp?.code !== code)
+      throw new createHttpError.Unauthorized(AuthMessage.OtpCodeIsIncorrect);
+
+    if (!user.verifiedMobile) {
+      user.verifiedMobile = true;
+    }
+    const accessToken = this.signToken({ mobile, id: user._id });
+    user.accessToken = accessToken;
+    await user.save();
+    return accessToken;
+  }
+
+  signToken(payload) {
+    return jwt.sign(payload, process.env.JWT_SECRET_KEY, { expiresIn: "1y" });
+  }
+
+  async checExistByMobile(mobile) {
+    const user = await this.#model.findOne({ mobile });
+    if (!user) throw new createHttpError.NotFound(AuthMessage.NotFound);
+    return user;
+  }
 }
 
 module.exports = new AuthService();

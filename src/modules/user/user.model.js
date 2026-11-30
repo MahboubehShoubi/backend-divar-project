@@ -11,9 +11,10 @@ const userSchema = new Schema(
     mobile: { type: String, unique: true, required: true },
     otp: { type: OTPSchema },
     verifiedMobile: { type: Boolean, default: false, required: true },
+    accessToken: { type: String },
   },
   { timestamps: true },
 );
 
-const userModel = model("user", userSchema);
-module.exports = userModel;
+const UserModel = model("user", userSchema);
+module.exports = UserModel;

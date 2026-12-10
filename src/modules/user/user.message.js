@@ -1,3 +1,3 @@
-const Usermessage = {};
+const UserMessage = Object.freeze({});
 
-module.exports = Usermessage;
+module.exports = UserMessage;

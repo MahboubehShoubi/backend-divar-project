@@ -6,6 +6,7 @@ const NotFoundHandler = require("./src/common/exception/not-found.handler");
 const cookieParser = require("cookie-parser");
 const AllExceptionHandler = require("./src/common/exception/all-exception.handler");
 dotenv.config();
+
 async function main() {
   const app = express();
   const port = process.env.PORT;

@@ -31,7 +31,7 @@
 /**
  * @swagger
  *
- * /auth/send-otp:
+ * /api/auth/send-otp:
  *  post:
  *   summary: login with OTP in this and end-point
  *   tags:
@@ -52,7 +52,7 @@
 /**
  * @swagger
  *
- * /auth/check-otp:
+ * /api/auth/check-otp:
  *  post:
  *   summary: check OTP for login user
  *   tags:
@@ -74,7 +74,7 @@
 /**
  * @swagger
  *
- * /auth/logout:
+ * /api/auth/logout:
  *  get:
  *   summary: Logout user
  *   tags:

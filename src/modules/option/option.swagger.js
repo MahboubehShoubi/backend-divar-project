@@ -67,7 +67,7 @@
 
 /**
  * @swagger
- * /option:
+ * /api/option:
  *  post:
  *   summary: create new option for category
  *   tags:
@@ -87,7 +87,7 @@
 
 /**
  * @swagger
- * /option/{id}:
+ * /api/option/{id}:
  *  put:
  *   summary: updated option by id
  *   tags:
@@ -107,7 +107,7 @@
 
 /**
  * @swagger
- * /option/by-category/{categoryId}:
+ * /api/option/by-category/{categoryId}:
  *  get:
  *   summary: get all options of category
  *   tags:
@@ -123,7 +123,7 @@
 
 /**
  * @swagger
- * /option/by-category-slug/{slug}:
+ * /api/option/by-category-slug/{slug}:
  *  get:
  *   summary: get all options of category
  *   tags:
@@ -139,7 +139,7 @@
 
 /**
  * @swagger
- * /option/{id}:
+ * /api/option/{id}:
  *  get:
  *   summary: get option by id
  *   tags:
@@ -155,7 +155,7 @@
 
 /**
  * @swagger
- * /option:
+ * /api/option:
  *  get:
  *   summary: get all options
  *   tags:
@@ -167,7 +167,7 @@
 
 /**
  * @swagger
- * /option/{id}:
+ * /api/option/{id}:
  *  delete:
  *   summary: delete option by id
  *   tags:

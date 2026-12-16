@@ -8,7 +8,7 @@
 /**
  * @swagger
  *
- * /user/profile:
+ * /api/user/profile:
  *  get:
  *   summary: get user information in this and end-point
  *   tags:

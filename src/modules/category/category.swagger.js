@@ -27,7 +27,7 @@
 
 /**
  * @swagger
- * /category:
+ * /api/category:
  *  post:
  *   summary: create new category
  *   tags:
@@ -47,11 +47,26 @@
 
 /**
  * @swagger
- * /category:
+ * /api/category:
  *  get:
  *   summary: get all category
  *   tags:
  *    - Category
+ *   responses:
+ *    200:
+ *     description: successfuly
+ */
+
+/**
+ * @swagger
+ * /api/category/{id}:
+ *  delete:
+ *   summary: deleted category and all options by id
+ *   tags:
+ *    - Category
+ *   parameters:
+ *    - in: path
+ *      name: id
  *   responses:
  *    200:
  *     description: successfuly
